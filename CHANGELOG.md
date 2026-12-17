@@ -5,6 +5,14 @@ Dates are in UTC. Each entry links to the commit it describes.
 
 ## 2026-12-17
 
+### Bridge
+- **Added:** Ownerless V3 market contracts. They have no owner, no admin, no emergency withdrawal, no pause and no upgrade; every setting is fixed at deployment. Assets leave a vault only for an Unshield confirmed by 2 of 3 attestors, and every Ledger action still needs the owner's ML-DSA-87 and wallet signatures. Each contract shows its description and project links under Read Contract. ([1ce3307](https://github.com/arithmos-labs/arithmos-bridge/commit/1ce3307))
+- **Added:** V3 is live. Arithmos contracts: gateway `0x243091104cC62ade74f75628dcA0eEf614465382`, Ledger factory `0x0aFD88C2f81fc8175acc34Bf0C309759E76D1355`, token factory `0x7210B58685ef5132031a47DB1e491Feb8BC636d0`. The source vault is `0x8888da0d17469eD2e4498Cc4415224E669Bc8888` on every chain; it launched on Robinhood Chain, and users activate other chains from the Markets UI. ([dcd74a7](https://github.com/arithmos-labs/arithmos-bridge/commit/dcd74a7), [4f39c0e](https://github.com/arithmos-labs/arithmos-bridge/commit/4f39c0e), [0773ae1](https://github.com/arithmos-labs/arithmos-bridge/commit/0773ae1))
+- **Changed:** The relayer, attestors, chain activator and action-auth service support V3. The activator now creates each chain's vault through CreateX, so it has one address on every chain. ([86425da](https://github.com/arithmos-labs/arithmos-bridge/commit/86425da), [b64dff4](https://github.com/arithmos-labs/arithmos-bridge/commit/b64dff4), [acf673d](https://github.com/arithmos-labs/arithmos-bridge/commit/acf673d))
+- **Changed:** The V3 contracts are under the Business Source License 1.1 until 2028-12-18, then GPL-3.0-or-later. The rest of the repository stays Apache-2.0. ([1ce3307](https://github.com/arithmos-labs/arithmos-bridge/commit/1ce3307))
+- **Changed:** The V2 market contracts are retired. ([366c556](https://github.com/arithmos-labs/arithmos-bridge/commit/366c556), [0773ae1](https://github.com/arithmos-labs/arithmos-bridge/commit/0773ae1))
+- **Added:** Tests on every push, including V2-vs-V3 parity for every user flow. ([8558229](https://github.com/arithmos-labs/arithmos-bridge/commit/8558229), [4fb24fe](https://github.com/arithmos-labs/arithmos-bridge/commit/4fb24fe), [8fa89ed](https://github.com/arithmos-labs/arithmos-bridge/commit/8fa89ed))
+
 ### Organization
 - **Added:** This changelog, with one release per date and an [Atom feed](https://github.com/arithmos-labs/changelog/releases.atom). ([b6a9259](https://github.com/arithmos-labs/changelog/commit/b6a9259), [6310e8b](https://github.com/arithmos-labs/changelog/commit/6310e8b))
 - **Changed:** The organization profile links to the changelog and its Atom feed. ([73e06db](https://github.com/arithmos-labs/.github/commit/73e06db))
