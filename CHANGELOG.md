@@ -12,6 +12,10 @@ Dates are in UTC. Each entry links to the commit it describes.
 - **Changed:** The V3 contracts are under the Business Source License 1.1 until 2028-12-18, then GPL-3.0-or-later. The rest of the repository stays Apache-2.0. ([1ce3307](https://github.com/arithmos-labs/arithmos-bridge/commit/1ce3307))
 - **Changed:** The V2 market contracts are retired. ([366c556](https://github.com/arithmos-labs/arithmos-bridge/commit/366c556), [0773ae1](https://github.com/arithmos-labs/arithmos-bridge/commit/0773ae1))
 - **Added:** Tests on every push, including V2-vs-V3 parity for every user flow. ([8558229](https://github.com/arithmos-labs/arithmos-bridge/commit/8558229), [4fb24fe](https://github.com/arithmos-labs/arithmos-bridge/commit/4fb24fe), [8fa89ed](https://github.com/arithmos-labs/arithmos-bridge/commit/8fa89ed))
+- **Changed:** The bridge docs no longer name a hosting provider. ([a78e70e](https://github.com/arithmos-labs/arithmos-bridge/commit/a78e70e))
+
+### Network
+- **Changed:** The RPC gateway uses provider-neutral names (`buildRpcConfig`, `createRpcServer`, `ARITHMOS_TRUST_PROXY`). ([f889ca8](https://github.com/arithmos-labs/arithmos-node/commit/f889ca8))
 
 ### Organization
 - **Added:** This changelog, with one release per date and an [Atom feed](https://github.com/arithmos-labs/changelog/releases.atom). ([b6a9259](https://github.com/arithmos-labs/changelog/commit/b6a9259), [6310e8b](https://github.com/arithmos-labs/changelog/commit/6310e8b))
