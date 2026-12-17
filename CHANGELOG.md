@@ -3,6 +3,12 @@
 Every change published in the [arithmos-labs](https://github.com/arithmos-labs) repositories, newest first.
 Dates are in UTC. Each entry links to the commit it describes.
 
+## 2026-12-17
+
+### Organization
+- **Added:** This changelog, with one release per date and an [Atom feed](https://github.com/arithmos-labs/changelog/releases.atom). ([b6a9259](https://github.com/arithmos-labs/changelog/commit/b6a9259), [6310e8b](https://github.com/arithmos-labs/changelog/commit/6310e8b))
+- **Changed:** The organization profile links to the changelog and its Atom feed. ([73e06db](https://github.com/arithmos-labs/.github/commit/73e06db))
+
 ## 2026-12-16
 
 ### Bridge
