@@ -13,6 +13,7 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 ## 2026-12-18
 
 ### Contracts
+- **Changed:** The bridge README, the bridge docs and the organization profile explain why V1 and V2 are retired: V1 had one vault on Robinhood Chain only and was replaced by multi-chain V2; V2 was the mainnet test release with an owner and an emergency sweep and was replaced by ownerless V3. The V1 Robinhood Chain vault is listed too. ([b08044a](https://github.com/arithmos-labs/arithmos-bridge/commit/b08044a), [5c182be](https://github.com/arithmos-labs/.github/commit/5c182be))
 - **Changed:** The bridge README and the organization profile list Robinhood Chain (4663) as the live source chain, with the V3 market vault `0x8888da0d17469eD2e4498Cc4415224E669Bc8888` and the retired V2 vault linked to the Robinhood Chain explorer. ([631e290](https://github.com/arithmos-labs/arithmos-bridge/commit/631e290), [1559af2](https://github.com/arithmos-labs/.github/commit/1559af2))
 
 ### Development
