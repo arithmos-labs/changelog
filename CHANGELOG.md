@@ -12,6 +12,9 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 
 ## 2026-12-18
 
+### Contracts
+- **Changed:** The bridge README lists Robinhood Chain (4663) as the live source chain, with the V3 market vault `0x8888da0d17469eD2e4498Cc4415224E669Bc8888` and the retired V2 vault linked to the Robinhood Chain explorer. ([631e290](https://github.com/arithmos-labs/arithmos-bridge/commit/631e290))
+
 ### Development
 - **Added:** Arithmos AI source code is public, with its history from 2026-12-11, under the MIT license. ([a38087d](https://github.com/arithmos-labs/arithmos-ai/commit/a38087d), [1e98451](https://github.com/arithmos-labs/arithmos-ai/commit/1e98451))
 - **Changed:** The V2 retirement sweep finds every V2 market by scanning recent blocks in windows when an RPC refuses a full log scan. ([markets.arithmos.fun](https://markets.arithmos.fun))
