@@ -1,8 +1,8 @@
 # Arithmos changelog
 
-The public record of what changed across Arithmos, taken from the repositories in the [arithmos-labs](https://github.com/arithmos-labs) organization.
+The public record of what changed across Arithmos since the first commit on 2026-12-05. It is also shown at [arithmos.fun/changelog](https://arithmos.fun/changelog).
 
-Read the full history in [CHANGELOG.md](CHANGELOG.md). Newest changes are at the top, and every entry links to its commit.
+Read the full history in [CHANGELOG.md](CHANGELOG.md). Newest changes are at the top. Entries from a public repository link to their commit; Markets and the arithmos.fun website are built in private repositories, so their entries link to the live product.
 
 Each date is also published as a [release](https://github.com/arithmos-labs/changelog/releases). Follow them in a feed reader with the [Atom feed](https://github.com/arithmos-labs/changelog/releases.atom), or choose **Watch → Custom → Releases** on this repository.
 
@@ -10,6 +10,7 @@ Each date is also published as a [release](https://github.com/arithmos-labs/chan
 
 | Repository | What it is |
 | --- | --- |
+| [arithmos-ai](https://github.com/arithmos-labs/arithmos-ai) | Arithmos AI: Aristotle by Harmonic, Arithmos Agent, GitHub App and Draft PR fixes |
 | [arithmos-node](https://github.com/arithmos-labs/arithmos-node) | Validator and full node images, genesis, public RPC gateway |
 | [testnet](https://github.com/arithmos-labs/testnet) | Arithmos Testnet genesis, chain info and faucet |
 | [arithmos-ledger](https://github.com/arithmos-labs/arithmos-ledger) | Arithmos Ledger web app |
@@ -20,7 +21,7 @@ Each date is also published as a [release](https://github.com/arithmos-labs/chan
 
 ## How entries are written
 
-Entries are grouped by date (UTC), then by product, and tagged **Added**, **Changed**, **Fixed**, **Security** or **Removed**. Small edits such as typos and code tidying are left out.
+Entries are grouped by date (UTC), then by area (**Development**, **Contracts** or **UI**), and tagged **Added**, **Changed**, **Fixed**, **Security**, **Removed** or **Retired**. Small edits such as typos and code tidying are left out.
 
 ## Links
 

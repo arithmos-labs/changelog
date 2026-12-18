@@ -1,70 +1,187 @@
 # Changelog
 
-Every change published in the [arithmos-labs](https://github.com/arithmos-labs) repositories, newest first.
-Dates are in UTC. Each entry links to the commit it describes.
+Every change to Arithmos since the first commit, newest first. Dates are in UTC.
+
+Entries are grouped into three areas:
+
+- **Development**: product features and the services behind them.
+- **Contracts**: genesis, contract deployments and contract addresses, on mainnet and testnet.
+- **UI**: changes to how the apps and sites look and behave.
+
+Entries from a public repository link to their commit. Markets and the arithmos.fun website are built in private repositories, so their entries link to the live product instead.
+
+## 2026-12-18
+
+### Development
+- **Added:** Arithmos AI source code is public, with its history from 2026-12-11, under the MIT license. ([a38087d](https://github.com/arithmos-labs/arithmos-ai/commit/a38087d), [1e98451](https://github.com/arithmos-labs/arithmos-ai/commit/1e98451))
+- **Changed:** The V2 retirement sweep finds every V2 market by scanning recent blocks in windows when an RPC refuses a full log scan. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### UI
+- **Added:** A changelog page at [arithmos.fun/changelog](https://arithmos.fun/changelog), linked at the top right of the header, with a filter for Development, Contracts and UI and a search that covers contract addresses. ([arithmos.fun/changelog](https://arithmos.fun/changelog))
+- **Fixed:** Markets: the sidebar lines up with the content on wide screens, and the getting-started steps follow the dark theme. ([markets.arithmos.fun](https://markets.arithmos.fun))
 
 ## 2026-12-17
 
-### Bridge
+### Contracts
 - **Added:** Ownerless V3 market contracts. They have no owner, no admin, no emergency withdrawal, no pause and no upgrade; every setting is fixed at deployment. Assets leave a vault only for an Unshield confirmed by 2 of 3 attestors, and every Ledger action still needs the owner's ML-DSA-87 and wallet signatures. Each contract shows its description and project links under Read Contract. ([1ce3307](https://github.com/arithmos-labs/arithmos-bridge/commit/1ce3307))
-- **Added:** V3 is live. Arithmos contracts: gateway `0x243091104cC62ade74f75628dcA0eEf614465382`, Ledger factory `0x0aFD88C2f81fc8175acc34Bf0C309759E76D1355`, token factory `0x7210B58685ef5132031a47DB1e491Feb8BC636d0`. The source vault is `0x8888da0d17469eD2e4498Cc4415224E669Bc8888` on every chain; it launched on Robinhood Chain, and users activate other chains from the Markets UI. ([dcd74a7](https://github.com/arithmos-labs/arithmos-bridge/commit/dcd74a7), [4f39c0e](https://github.com/arithmos-labs/arithmos-bridge/commit/4f39c0e), [0773ae1](https://github.com/arithmos-labs/arithmos-bridge/commit/0773ae1))
-- **Changed:** The relayer, attestors, chain activator and action-auth service support V3. The activator now creates each chain's vault through CreateX, so it has one address on every chain. ([86425da](https://github.com/arithmos-labs/arithmos-bridge/commit/86425da), [b64dff4](https://github.com/arithmos-labs/arithmos-bridge/commit/b64dff4), [acf673d](https://github.com/arithmos-labs/arithmos-bridge/commit/acf673d))
-- **Changed:** The V3 contracts are under the Business Source License 1.1 until 2028-12-18, then GPL-3.0-or-later. The rest of the repository stays Apache-2.0. ([1ce3307](https://github.com/arithmos-labs/arithmos-bridge/commit/1ce3307))
-- **Changed:** The V2 market contracts are retired. ([366c556](https://github.com/arithmos-labs/arithmos-bridge/commit/366c556), [0773ae1](https://github.com/arithmos-labs/arithmos-bridge/commit/0773ae1))
+- **Added:** V3 is live on Arithmos mainnet (Chain ID 7777002): gateway `0x243091104cC62ade74f75628dcA0eEf614465382`, Ledger factory `0x0aFD88C2f81fc8175acc34Bf0C309759E76D1355`, token factory `0x7210B58685ef5132031a47DB1e491Feb8BC636d0`, backing vault `0x57363c37327E7cF8eD5Ad3E54277794bcbC6a46A`, fee burn reserve `0xB46931297BB3458065c1EbAFa70bAbcDe582F5fE`, action verifier `0xbeA683D8ae646B3Cad95836ccB7F08E648c2CA84`. ([0773ae1](https://github.com/arithmos-labs/arithmos-bridge/commit/0773ae1))
+- **Added:** The V3 source vault has one address on every chain, `0x8888da0d17469eD2e4498Cc4415224E669Bc8888`. It launched on Robinhood Chain; users activate other chains from Markets. ([dcd74a7](https://github.com/arithmos-labs/arithmos-bridge/commit/dcd74a7), [4f39c0e](https://github.com/arithmos-labs/arithmos-bridge/commit/4f39c0e))
+- **Changed:** The V3 contracts are under the Business Source License 1.1 until 2028-12-18, then GPL-3.0-or-later. ([1ce3307](https://github.com/arithmos-labs/arithmos-bridge/commit/1ce3307))
+- **Retired:** The V2 market contracts. ([366c556](https://github.com/arithmos-labs/arithmos-bridge/commit/366c556), [0773ae1](https://github.com/arithmos-labs/arithmos-bridge/commit/0773ae1))
+
+### Development
+- **Changed:** The relayer, attestors, chain activator and action-auth service support V3. The activator creates each chain's vault through CreateX, so the vault has the same address everywhere. ([86425da](https://github.com/arithmos-labs/arithmos-bridge/commit/86425da), [b64dff4](https://github.com/arithmos-labs/arithmos-bridge/commit/b64dff4), [acf673d](https://github.com/arithmos-labs/arithmos-bridge/commit/acf673d))
+- **Added:** Markets runs on V3, and a script sweeps the retired V2 vaults to the operations address. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Added:** Tests on every push, including V2-vs-V3 parity for every user flow. ([8558229](https://github.com/arithmos-labs/arithmos-bridge/commit/8558229), [4fb24fe](https://github.com/arithmos-labs/arithmos-bridge/commit/4fb24fe), [8fa89ed](https://github.com/arithmos-labs/arithmos-bridge/commit/8fa89ed))
-- **Changed:** The bridge docs no longer name a hosting provider. ([a78e70e](https://github.com/arithmos-labs/arithmos-bridge/commit/a78e70e))
-
-### Network
 - **Changed:** The RPC gateway uses provider-neutral names (`buildRpcConfig`, `createRpcServer`, `ARITHMOS_TRUST_PROXY`). ([f889ca8](https://github.com/arithmos-labs/arithmos-node/commit/f889ca8))
+- **Changed:** Arithmos Testnet runs on one validator since block 101,900. ([7a7e452](https://github.com/arithmos-labs/testnet/commit/7a7e452))
+- **Added:** This changelog, with one release per date and an [Atom feed](https://github.com/arithmos-labs/changelog/releases.atom). The organization profile links to it. ([b6a9259](https://github.com/arithmos-labs/changelog/commit/b6a9259), [6310e8b](https://github.com/arithmos-labs/changelog/commit/6310e8b), [73e06db](https://github.com/arithmos-labs/.github/commit/73e06db))
 
-### Organization
-- **Added:** This changelog, with one release per date and an [Atom feed](https://github.com/arithmos-labs/changelog/releases.atom). ([b6a9259](https://github.com/arithmos-labs/changelog/commit/b6a9259), [6310e8b](https://github.com/arithmos-labs/changelog/commit/6310e8b))
-- **Changed:** The organization profile links to the changelog and its Atom feed. ([73e06db](https://github.com/arithmos-labs/.github/commit/73e06db))
+### UI
+- **Added:** Markets shows a dismissible notice that V3 is live. ([markets.arithmos.fun](https://markets.arithmos.fun))
 
 ## 2026-12-16
 
-### Bridge
-- **Changed:** The bridge docs now list the live V2 market contracts on Arithmos and the source vault on each active chain (Robinhood Chain, Ethereum, BNB Chain). The first (V1) contracts are listed as retired. ([32ee74e](https://github.com/arithmos-labs/arithmos-bridge/commit/32ee74e))
-- **Changed:** The bridge docs now state that the mainnet faucet is funded. ([328d73d](https://github.com/arithmos-labs/arithmos-bridge/commit/328d73d))
+### Contracts
+- **Changed:** The bridge docs list the live V2 contracts on Arithmos and the source vault on each active chain (Robinhood Chain, Ethereum, BNB Chain). The V1 contracts are listed as retired. ([32ee74e](https://github.com/arithmos-labs/arithmos-bridge/commit/32ee74e))
+- **Changed:** The mainnet faucet is funded. ([328d73d](https://github.com/arithmos-labs/arithmos-bridge/commit/328d73d))
 
 ## 2026-12-15
 
-### Network
-- **Changed:** The block reward now halves every year for 20 years, then stops. The first reward is 1.2684 ARITHM per block. Validators move to the approved genesis automatically. ([cf48341](https://github.com/arithmos-labs/arithmos-node/commit/cf48341))
-- **Changed:** The README now says Arithmos is building toward PQAI-safe consensus and execution layers. Post-quantum validator signing will follow the post-quantum work for QBFT in Hyperledger Besu. ([2bb6d6f](https://github.com/arithmos-labs/arithmos-node/commit/2bb6d6f))
-
-### Testnet
+### Contracts
+- **Changed:** The block reward halves every year for 20 years, then stops. The first reward is 1.2684 ARITHM per block. Validators move to the approved genesis automatically. ([cf48341](https://github.com/arithmos-labs/arithmos-node/commit/cf48341))
 - **Added:** Arithmos Testnet (Chain ID 7777001): genesis, chain info and a faucet for test ARITHM. ([ba75ac6](https://github.com/arithmos-labs/testnet/commit/ba75ac6))
-- **Changed:** The README now carries the same post-quantum roadmap note. ([d4c7933](https://github.com/arithmos-labs/testnet/commit/d4c7933))
 
-### Bridge
+### Development
 - **Added:** Arithmos bridge source code: relayers, 2-of-3 attestors, the chain activator that lets anyone switch on a new chain, ML-DSA action authorization, and the V1 and V2 market contracts. ([9c4f505](https://github.com/arithmos-labs/arithmos-bridge/commit/9c4f505))
-
-### Explorer
 - **Added:** Arithmos block explorer source code. ([11080e3](https://github.com/arithmos-labs/explorer/commit/11080e3))
+- **Added:** Markets indexes Shield and Unshield volume from the Arithmos Explorer and shows it in USD. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** The READMEs and the organization profile say Arithmos is building toward PQAI-safe consensus and execution layers, following the post-quantum work for QBFT in Hyperledger Besu. ([2bb6d6f](https://github.com/arithmos-labs/arithmos-node/commit/2bb6d6f), [d4c7933](https://github.com/arithmos-labs/testnet/commit/d4c7933), [bb88b2b](https://github.com/arithmos-labs/.github/commit/bb88b2b))
 
-### Organization
-- **Changed:** The organization profile now says Arithmos is building toward PQAI-safe consensus and execution layers, with a post-quantum roadmap row. The network diagram shows 4 QBFT validators (quorum 3 of 4) and full nodes. The Validator Workspace is described as registration, network status, rewards and the operator guide. ([bb88b2b](https://github.com/arithmos-labs/.github/commit/bb88b2b))
-- **Fixed:** The profile teaser GIF always loads. ([2ba9495](https://github.com/arithmos-labs/.github/commit/2ba9495))
+### UI
+- **Changed:** arithmos.fun landing redesigned: six product cards, a manifesto section, live network figures, and math and code symbol scenes in place of generic 3D renders. ([arithmos.fun](https://arithmos.fun))
+- **Added:** arithmos.fun app launcher with Markets and Arithmos AI cards built from real screenshots (Aristotle by Harmonic, Lean 4, GitHub App and Agent). ([arithmos.fun](https://arithmos.fun))
+- **Added:** arithmos.fun mega menus for Tools and How it works, with app screenshots and math graphics. ([arithmos.fun](https://arithmos.fun))
+- **Changed:** How it works and Tools pages follow the landing style, with worked examples and result charts. ([arithmos.fun](https://arithmos.fun))
+- **Changed:** Markets and arithmos.fun open in the dark theme by default. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Fixed:** The organization profile teaser GIF always loads. ([2ba9495](https://github.com/arithmos-labs/.github/commit/2ba9495))
 
 ## 2026-12-14
 
-### Network
-- **Added:** Full node image, a public bootnode, and a guide for joining as a validator. ([29745fc](https://github.com/arithmos-labs/arithmos-node/commit/29745fc))
+### Development
 - **Added:** Arithmos node: Besu QBFT validator image, the public RPC gateway with method allowlist and rate limits, and a local devnet. ([48ca8ff](https://github.com/arithmos-labs/arithmos-node/commit/48ca8ff))
-
-### Ledger
+- **Added:** Full node image, a public bootnode, and a guide for joining as a validator. ([29745fc](https://github.com/arithmos-labs/arithmos-node/commit/29745fc))
 - **Added:** Arithmos Ledger web app: a post-quantum ML-DSA-87 Ledger key created in the browser, and multichain Shield and Unshield. ([d0198f7](https://github.com/arithmos-labs/arithmos-ledger/commit/d0198f7))
-
-### Docs
-- **Added:** Light and dark favicons. ([ffd2804](https://github.com/arithmos-labs/docs/commit/ffd2804))
-- **Changed:** Light mode has a light hero and light code panels. ([41b9dad](https://github.com/arithmos-labs/docs/commit/41b9dad))
-- **Changed:** The theme switch sits at the far right; breadcrumbs and eyebrow labels are removed. ([64edd3e](https://github.com/arithmos-labs/docs/commit/64edd3e))
-- **Changed:** Redesigned in the Arithmos Markets style, with a hero character and animated technical illustrations. ([0e596ea](https://github.com/arithmos-labs/docs/commit/0e596ea), [ce05dcb](https://github.com/arithmos-labs/docs/commit/ce05dcb), [a534a17](https://github.com/arithmos-labs/docs/commit/a534a17), [c9c8ba4](https://github.com/arithmos-labs/docs/commit/c9c8ba4))
 - **Added:** Arithmos developer docs. ([a4f7804](https://github.com/arithmos-labs/docs/commit/a4f7804))
+- **Added:** Ledger key backup and restore, and Ledger transfers that verify the recipient on-chain before authorization. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Security:** The action-auth service refuses permits for 7 days after an ML-DSA key is replaced. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Public status page for services, chains and incidents. ([markets.arithmos.fun/status](https://markets.arithmos.fun/status))
+- **Added:** Token prices fall back to DEX Screener, GeckoTerminal and CoinGecko on every chain. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** Chain activation reserves gas for the relayer on the new chain and refuses chains without a working RPC. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### UI
+- **Changed:** Developer docs redesigned in the Arithmos Markets style, with light and dark favicons, the theme switch at the far right, and no breadcrumbs or eyebrow labels. ([0e596ea](https://github.com/arithmos-labs/docs/commit/0e596ea), [64edd3e](https://github.com/arithmos-labs/docs/commit/64edd3e), [41b9dad](https://github.com/arithmos-labs/docs/commit/41b9dad), [ffd2804](https://github.com/arithmos-labs/docs/commit/ffd2804))
+- **Changed:** Markets is renamed Arithmos Ledger in the header and wallet metadata, and gains a Settings section for the Ledger key, theme and wallet. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Markets on phones: compact header, a bottom bar, and opening Arithmos inside the wallet app's browser. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** Markets guide video (1:46) and a light desktop Connect wallet modal. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** arithmos.fun inner pages and docs.arithmos.fun take the network.arithmos.fun design. ([arithmos.fun](https://arithmos.fun))
+- **Added:** Arithmos AI guide video (5:10) with real Aristotle and GitHub screenshots. ([ai.arithmos.fun](https://ai.arithmos.fun))
 
 ## 2026-12-13
 
-### Organization
-- **Added:** Organization profile with an overview of Arithmos Network and its products, and an animated project teaser. ([dad4d9d](https://github.com/arithmos-labs/.github/commit/dad4d9d), [de3116d](https://github.com/arithmos-labs/.github/commit/de3116d), [9f32e61](https://github.com/arithmos-labs/.github/commit/9f32e61), [b60783e](https://github.com/arithmos-labs/.github/commit/b60783e))
-- **Added:** The arithmos-labs organization on GitHub. ([6c5284c](https://github.com/arithmos-labs/.github/commit/6c5284c))
+### Contracts
+- **Added:** V2 multi-chain market contracts (System B): one source vault per chain, launched on Robinhood Chain and Ethereum, with chains that users activate themselves. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### Development
+- **Added:** Multi-chain bridge services: multi-chain attestor, lane-based relayer and chain activator, with user-paid relay fees. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Chain registry with 18 live chains, their official tokens and launchpads. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** Arithmos AI sends the request first and uploads C, Rust and Verilog sources to Aristotle as real files. ([dcd1a0c](https://github.com/arithmos-labs/arithmos-ai/commit/dcd1a0c), [c91f96b](https://github.com/arithmos-labs/arithmos-ai/commit/c91f96b))
+- **Changed:** Arithmos AI picks the repository files a request needs; choosing the repository is enough. ([30da0cf](https://github.com/arithmos-labs/arithmos-ai/commit/30da0cf))
+- **Added:** Arithmos AI composes a fix from a finished answer and opens it as a GitHub Draft PR after you approve the diff. ([40c4c69](https://github.com/arithmos-labs/arithmos-ai/commit/40c4c69))
+- **Added:** The arithmos-labs organization on GitHub, with a profile overview of Arithmos and its products and an animated project teaser. ([6c5284c](https://github.com/arithmos-labs/.github/commit/6c5284c), [dad4d9d](https://github.com/arithmos-labs/.github/commit/dad4d9d), [b60783e](https://github.com/arithmos-labs/.github/commit/b60783e))
+
+### UI
+- **Added:** Markets chain badges and a Chains modal that lists active chains and chains you can activate, with live cost and progress. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Markets chain filter and search by symbol, name or contract address. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Markets Guide page with a multi-chain tutorial video. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** Arithmos AI answers render as Markdown, show the request with file chips, and show the GitHub connection. ([ai.arithmos.fun](https://ai.arithmos.fun))
+- **Added:** Arithmos AI Guide page with a video. ([ai.arithmos.fun/guide](https://ai.arithmos.fun/guide))
+- **Changed:** arithmos.fun hero describes Arithmos as a Post-Quantum EVM Layer 1, and the hero video plays only after Watch video. ([arithmos.fun](https://arithmos.fun))
+
+## 2026-12-12
+
+### Contracts
+- **Added:** Decimal wrapper factory on Robinhood Chain, so tokens with fewer than 18 decimals and native ETH (as WETH) can be shielded. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### Development
+- **Added:** Arithmos AI: a single form that routes each request to Aristotle by Harmonic, with Arithmos Agent answering when Aristotle cannot. ([92a460d](https://github.com/arithmos-labs/arithmos-ai/commit/92a460d))
+- **Added:** Robinhood tokenized stocks can register markets. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Fixed:** Unshield release status and the relayer's provider binding. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### UI
+- **Added:** Markets: unwrap-or-keep panel for wrapped USDG and WETH, and official token logos. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** arithmos.fun uses "Post-Quantum" wording throughout, and page titles drop the brand prefix. ([arithmos.fun](https://arithmos.fun))
+
+## 2026-12-11
+
+### Development
+- **Added:** Arithmos AI workspace at ai.arithmos.fun, running as its own service with its own database schema. ([b95360f](https://github.com/arithmos-labs/arithmos-ai/commit/b95360f), [e36dcb2](https://github.com/arithmos-labs/arithmos-ai/commit/e36dcb2), [db58195](https://github.com/arithmos-labs/arithmos-ai/commit/db58195))
+
+### UI
+- **Changed:** Markets switches the wallet to the right chain before each bridge action. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+## 2026-12-10
+
+### Development
+- **Added:** Markets caches markets and backing in a database with background sync, so pages load instantly. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Container images for the market services. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Fixed:** Ledger and faucet requests switch to Arithmos before signing and use the exact signer the wallet authorized. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### UI
+- **Added:** Markets light and dark theme with a single-icon toggle. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** The Shield List is renamed Markets, ranked by total backing, with 10 markets per page and explorer links on token addresses. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Portfolio cards for wallet and Ledger, chain-filtered balances, and quick amount picks (25/50/100%). ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Transaction modals keep a Receipt and Proof view with explorer links. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+## 2026-12-09
+
+### Contracts
+- **Added:** V1 market contracts: market gateway, UserVault (Ledger) factory, market token factory, backing vault, fee burn reserve and the ML-DSA action verifier. Retired since 2026-12-13. ([32ee74e](https://github.com/arithmos-labs/arithmos-bridge/commit/32ee74e))
+- **Added:** Arithmos native faucet contract, `0xB5bbD31064f863518bD81832a3190070E5DaFf10`. ([32ee74e](https://github.com/arithmos-labs/arithmos-bridge/commit/32ee74e))
+- **Added:** Arithmos mainnet production configuration. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### Development
+- **Added:** ML-DSA credentials for Ledger actions and the action-auth service. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Market and portfolio API, and a verified on-chain market directory. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Security:** Patched vulnerable transitive dependencies. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### UI
+- **Added:** First Markets interface: bridge page, wallet connect modals and a live cross-chain portfolio. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+## 2026-12-08
+
+### Contracts
+- **Added:** Arithmos mainnet genesis. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Added:** Bridge reserve and vault contracts, and a community distribution contract. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+### Development
+- **Added:** Validator infrastructure: validator image, entrypoint and key bootstrap. ([network.arithmos.fun](https://network.arithmos.fun))
+- **Added:** First Arithmos Explorer service and an RPC gateway with rate limits. ([explorer.arithmos.fun](https://explorer.arithmos.fun))
+
+### UI
+- **Added:** Distribution program page in the first portal. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
+## 2026-12-07
+
+### Development
+- **Added:** Arithmos tokenomics. ([arithmos.fun](https://arithmos.fun))
+
+## 2026-12-06
+
+### Development
+- **Added:** Arithmos development network with its RPC gateway, and the network documentation. ([arithmos.fun](https://arithmos.fun))
+
+## 2026-12-05
+
+### Development
+- **Added:** First commit of Arithmos. ([arithmos.fun](https://arithmos.fun))
