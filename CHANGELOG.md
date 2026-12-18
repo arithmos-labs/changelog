@@ -21,6 +21,7 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 - **Changed:** The V2 retirement sweep finds every V2 market by scanning recent blocks in windows when an RPC refuses a full log scan. ([markets.arithmos.fun](https://markets.arithmos.fun))
 
 ### UI
+- **Added:** arithmos.fun lists the chains Markets is live on (Robinhood Chain (4663) today), read live from Markets, each linking to the V3 market vault on its explorer. Shown in the footer and on the ArithmLedger card in Tools. ([arithmos.fun/tools](https://arithmos.fun/tools))
 - **Added:** A changelog page at [arithmos.fun/changelog](https://arithmos.fun/changelog), linked at the top right of the header, with a filter for Development, Contracts and UI and a search that covers contract addresses. ([arithmos.fun/changelog](https://arithmos.fun/changelog))
 - **Fixed:** Markets: the sidebar lines up with the content on wide screens, and the getting-started steps follow the dark theme. ([markets.arithmos.fun](https://markets.arithmos.fun))
 
