@@ -24,6 +24,9 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 - **Changed:** arithmos.fun, the security check page and the developer docs link the docs, developer docs and the Markets API in plain HTML, so crawlers and directories can find them. The bridge README links them too. ([2e758ef](https://github.com/arithmos-labs/arithmos-bridge/commit/2e758ef))
 
 ### UI
+- **Changed:** The testnet bridge page fits one screen on desktop, with two-column cards, solid surfaces and the history scrolling inside its card. Phones scroll as before. ([testnet-bridge.arithmos.fun](https://testnet-bridge.arithmos.fun))
+- **Added:** The docs have a Mainnet / Testnet switch at the top right. Testnet swaps the whole docs for testnet pages (network, faucet, bridge, contracts and how the bridge is secured), with a short sweep so the change is clear. ([docs.arithmos.fun](https://docs.arithmos.fun))
+- **Added:** network.arithmos.fun links the testnet bridge in its footer. ([network.arithmos.fun](https://network.arithmos.fun))
 - **Added:** arithmos.fun opens with a news card about the testnet bridge to Hegotá devnet-0, linking to the bridge. It shows until a visitor closes it with "Not now"; on phones it is a small card at the bottom of the screen. ([arithmos.fun](https://arithmos.fun))
 - **Changed:** Markets has a new look that matches arithmos.fun: a white canvas, Inter and Inter Tight, a floating pill header, pill controls, rounded panels and larger text. Primary buttons are slate in light mode and light in dark mode, green is kept for status only, and dark mode uses a charcoal background instead of pure black. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Changed:** Arithmos AI and its Guide page use the same look, in light and dark mode. ([ai.arithmos.fun](https://ai.arithmos.fun))
