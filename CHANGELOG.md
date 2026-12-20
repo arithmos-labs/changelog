@@ -13,6 +13,7 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 ## 2026-12-20
 
 ### Development
+- **Added:** The testnet faucet can send a one-time grant to an address, set by the operator. Each address and amount is sent once, even across restarts. ([e6b0e4d](https://github.com/arithmos-labs/testnet/commit/e6b0e4d))
 - **Fixed:** The testnet faucet now pays a 1 gwei priority fee and takes nonces from mined transactions, so claims are mined and a stuck send is replaced. The testnet validator and full node accept any gas price; mainnet is unchanged. ([e8b7197](https://github.com/arithmos-labs/testnet/commit/e8b7197))
 - **Added:** An OpenAPI 3.1 description of the public Markets API at [markets.arithmos.fun/openapi.json](https://markets.arithmos.fun/openapi.json), and a Markets API section in the developer docs. ([developers.arithmos.fun](https://developers.arithmos.fun))
 - **Changed:** arithmos.fun, the security check page and the developer docs link the docs, developer docs and the Markets API in plain HTML, so crawlers and directories can find them. The bridge README links them too. ([2e758ef](https://github.com/arithmos-labs/arithmos-bridge/commit/2e758ef))
