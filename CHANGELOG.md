@@ -13,6 +13,7 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 ## 2026-12-21
 
 ### Development
+- **Changed:** Markets relays Shield deposits, market creation, releases and fee claims as soon as they confirm. The app reports each source-chain transaction to the relayer, which reads its receipt from the chain and queues the vault events right away, so it no longer waits for its block scan or public RPC log limits. The attestors verify every event as before, and the block scan stays as a backstop. ([59b7d0b](https://github.com/arithmos-labs/arithmos-ledger/commit/59b7d0b))
 - **Fixed:** A slow or stuck source chain no longer holds up Shield deposits on the other chains. The Markets relayer now runs one worker per source chain, waits at most five minutes for any transaction, and restarts itself from its saved position if a worker hangs. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Changed:** The relayer reads source-chain logs in larger ranges, shrinking them only when an RPC refuses, so a chain that fell behind catches up in a few calls. BNB Chain gets more public RPCs for log reads. ([02ac3ee](https://github.com/arithmos-labs/arithmos-ledger/commit/02ac3ee))
 - **Added:** Ink (chain 57073) can be activated on Markets, with USDC, USDT0 and Kraken's kBTC labeled official. ([02ac3ee](https://github.com/arithmos-labs/arithmos-ledger/commit/02ac3ee))
