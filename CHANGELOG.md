@@ -23,6 +23,7 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 - **Fixed:** A token whose DEX Screener pairs report no liquidity, such as a new Uniswap v4 pool, still gets a price when no other provider has one. ([markets.arithmos.fun](https://markets.arithmos.fun))
 
 ### UI
+- **Changed:** A wrong Ledger password on Unshield, backing exit or Ledger transfer now shows a clear card in place of the Authorize button, with Try again and Restore key from backup. ([b365d95](https://github.com/arithmos-labs/arithmos-ledger/commit/b365d95))
 - **Fixed:** The pending Shield notice on Markets shows the token symbol clearly in dark mode. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Changed:** docs.arithmos.fun, developers.arithmos.fun and validators.arithmos.fun keep their original full-width header, now in the network.arithmos.fun colours. ([3cffb67](https://github.com/arithmos-labs/docs/commit/3cffb67))
 - **Added:** Links to every Arithmos site (App, Markets, AI, Docs, Developers, Validators, Network, Explorer, Changelog) and to GitHub, X and Telegram under Watch video on arithmos.fun. ([arithmos.fun](https://arithmos.fun))
