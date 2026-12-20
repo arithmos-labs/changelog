@@ -12,9 +12,13 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 
 ## 2026-12-21
 
+### Development
+- **Fixed:** Chain activation on Markets no longer refunds a correct payment. The vault deployment caps its max fee at what the activation payment covers, so nodes accept it without extra funds on the activator. ([markets.arithmos.fun](https://markets.arithmos.fun))
+
 ### UI
 - **Added:** A Telegram link ([t.me/arithmosfun](https://t.me/arithmosfun)) next to X in the footers of arithmos.fun, the docs, Terms and Privacy, and network.arithmos.fun. ([arithmos.fun](https://arithmos.fun))
 - **Added:** A Telegram badge and link on the arithmos-labs profile README. ([1fd72a1](https://github.com/arithmos-labs/.github/commit/1fd72a1))
+- **Changed:** The Markets section in the Markets sidebar and mobile navigation is now called Bridge, with a shield icon, and the guide refers to it as Bridge. ([9b62ea0](https://github.com/arithmos-labs/arithmos-ledger/commit/9b62ea0))
 
 ## 2026-12-20
 
