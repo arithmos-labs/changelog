@@ -10,6 +10,12 @@ Entries are grouped into three areas:
 
 Entries from a public repository link to their commit. Markets and the arithmos.fun website are built in private repositories, so their entries link to the live product instead.
 
+## 2026-12-21
+
+### UI
+- **Added:** A Telegram link ([t.me/arithmosfun](https://t.me/arithmosfun)) next to X in the footers of arithmos.fun, the docs, Terms and Privacy, and network.arithmos.fun. ([arithmos.fun](https://arithmos.fun))
+- **Added:** A Telegram badge and link on the arithmos-labs profile README. ([1fd72a1](https://github.com/arithmos-labs/.github/commit/1fd72a1))
+
 ## 2026-12-20
 
 ### Contracts
