@@ -19,6 +19,10 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 - **Fixed:** A token whose DEX Screener pairs report no liquidity, such as a new Uniswap v4 pool, still gets a price when no other provider has one. ([markets.arithmos.fun](https://markets.arithmos.fun))
 
 ### UI
+- **Added:** Links to every Arithmos site (App, Markets, AI, Docs, Developers, Validators, Network, Explorer, Changelog) and to GitHub, X and Telegram under Watch video on arithmos.fun. ([arithmos.fun](https://arithmos.fun))
+- **Changed:** docs.arithmos.fun, developers.arithmos.fun and validators.arithmos.fun now use the network.arithmos.fun look: floating pill header, Inter and Inter Tight, black primary buttons, blue link accents and a charcoal dark mode. ([7b06f10](https://github.com/arithmos-labs/docs/commit/7b06f10))
+- **Changed:** The arithmos-labs profile README is reorganised: post-quantum status layer by layer, core products and tools, the 4 live source chains and 16 markets, and a Verify it yourself section with contract links. ([4ed5870](https://github.com/arithmos-labs/.github/commit/4ed5870))
+- **Fixed:** arithmos.fun, network.arithmos.fun and the docs now say that Arithmos Ledgers sign with ML-DSA-87, and that an SLH-DSA withdrawal check is an option for routes that developers build. The post-quantum roadmap cites Consensys' commitment to make Besu QBFT post-quantum ready, with post-quantum accounts for QBFT planned for 2027. ([arithmos.fun](https://arithmos.fun))
 - **Added:** A Telegram link ([t.me/arithmosfun](https://t.me/arithmosfun)) next to X in the footers of arithmos.fun, the docs, Terms and Privacy, and network.arithmos.fun. ([arithmos.fun](https://arithmos.fun))
 - **Added:** A Telegram badge and link on the arithmos-labs profile README. ([1fd72a1](https://github.com/arithmos-labs/.github/commit/1fd72a1))
 - **Changed:** The Markets section in the Markets sidebar and mobile navigation is now called Bridge, with a shield icon, and the guide refers to it as Bridge. ([9b62ea0](https://github.com/arithmos-labs/arithmos-ledger/commit/9b62ea0))
