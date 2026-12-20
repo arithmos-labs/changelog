@@ -13,12 +13,16 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 ## 2026-12-21
 
 ### Development
+- **Fixed:** A slow or stuck source chain no longer holds up Shield deposits on the other chains. The Markets relayer now runs one worker per source chain, waits at most five minutes for any transaction, and restarts itself from its saved position if a worker hangs. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** The relayer reads source-chain logs in larger ranges, shrinking them only when an RPC refuses, so a chain that fell behind catches up in a few calls. BNB Chain gets more public RPCs for log reads. ([02ac3ee](https://github.com/arithmos-labs/arithmos-ledger/commit/02ac3ee))
+- **Added:** Ink (chain 57073) can be activated on Markets, with USDC, USDT0 and Kraken's kBTC labeled official. ([02ac3ee](https://github.com/arithmos-labs/arithmos-ledger/commit/02ac3ee))
 - **Fixed:** Chain activation on Markets no longer refunds a correct payment. The vault deployment caps its max fee at what the activation payment covers, so nodes accept it without extra funds on the activator. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Fixed:** Activating a rollup chain such as Base keeps headroom for the L1 data fee in the quote and in the vault deployment, so the deployment is not refused for funds. A refund now records the deploy numbers that caused it. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Changed:** Volume and the token count on arithmos.fun now cover every version of Markets: the explorer also lists market tokens from the retired V1 and V2 factories and fills in their older transfers, volume prices them by source token, and Tokens listed counts each token once across V1, V2 and V3. ([c410afc](https://github.com/arithmos-labs/explorer/commit/c410afc))
 - **Fixed:** A token whose DEX Screener pairs report no liquidity, such as a new Uniswap v4 pool, still gets a price when no other provider has one. ([markets.arithmos.fun](https://markets.arithmos.fun))
 
 ### UI
+- **Fixed:** The pending Shield notice on Markets shows the token symbol clearly in dark mode. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Changed:** docs.arithmos.fun, developers.arithmos.fun and validators.arithmos.fun keep their original full-width header, now in the network.arithmos.fun colours. ([3cffb67](https://github.com/arithmos-labs/docs/commit/3cffb67))
 - **Added:** Links to every Arithmos site (App, Markets, AI, Docs, Developers, Validators, Network, Explorer, Changelog) and to GitHub, X and Telegram under Watch video on arithmos.fun. ([arithmos.fun](https://arithmos.fun))
 - **Changed:** docs.arithmos.fun, developers.arithmos.fun and validators.arithmos.fun now use the network.arithmos.fun look: Inter and Inter Tight, black primary buttons, blue link accents and a charcoal dark mode. ([7b06f10](https://github.com/arithmos-labs/docs/commit/7b06f10))
