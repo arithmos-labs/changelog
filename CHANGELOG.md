@@ -12,13 +12,18 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 
 ## 2026-12-20
 
+### Contracts
+- **Added:** The testnet Ledger bridge between Arithmos Testnet (7777001) and Ethereum's Hegotá devnet-0 (705632405): bridge on Arithmos Testnet `0xFBCcF62354B083f63B6eEBf737C8d4e996922C2E`, bridge on Hegotá devnet-0 `0xa1b96770ff265Fc98D8ecee71C865aA73F60CA76`, and tUSD on Hegotá devnet-0 `0x951a888113a324e43BB7466369ba4C84ef8f568D`, minted only by the Hegotá bridge. Each operation needs 2 of 3 attestor signatures, the Ledger's next nonce and enough balance, and a bridged coin must be locked on the other chain. The contracts have no owner, pause or upgrade. Testnet only. ([testnet-bridge.arithmos.fun](https://testnet-bridge.arithmos.fun))
+
 ### Development
+- **Added:** A testnet Arithmos Ledger at [testnet-bridge.arithmos.fun](https://testnet-bridge.arithmos.fun), with no wallet needed. A Ledger is an ML-DSA-87 key made in the browser, protected by a password and a backup file as on mainnet, and its address is the same on both chains. Anyone can claim tETH, tUSD and tARITHM once a day, send them to other Ledgers, bridge them between Arithmos Testnet and Hegotá devnet-0, and send them to a wallet on their home chain. A relayer pays the gas. ([testnet-bridge.arithmos.fun](https://testnet-bridge.arithmos.fun))
 - **Added:** The testnet faucet can send a one-time grant to an address, set by the operator. Each address and amount is sent once, even across restarts. ([e6b0e4d](https://github.com/arithmos-labs/testnet/commit/e6b0e4d))
 - **Fixed:** The testnet faucet now pays a 1 gwei priority fee and takes nonces from mined transactions, so claims are mined and a stuck send is replaced. The testnet validator and full node accept any gas price; mainnet is unchanged. ([e8b7197](https://github.com/arithmos-labs/testnet/commit/e8b7197))
 - **Added:** An OpenAPI 3.1 description of the public Markets API at [markets.arithmos.fun/openapi.json](https://markets.arithmos.fun/openapi.json), and a Markets API section in the developer docs. ([developers.arithmos.fun](https://developers.arithmos.fun))
 - **Changed:** arithmos.fun, the security check page and the developer docs link the docs, developer docs and the Markets API in plain HTML, so crawlers and directories can find them. The bridge README links them too. ([2e758ef](https://github.com/arithmos-labs/arithmos-bridge/commit/2e758ef))
 
 ### UI
+- **Added:** arithmos.fun opens with a news card about the testnet bridge to Hegotá devnet-0, linking to the bridge. It shows until a visitor closes it with "Not now"; on phones it is a small card at the bottom of the screen. ([arithmos.fun](https://arithmos.fun))
 - **Changed:** Markets has a new look that matches arithmos.fun: a white canvas, Inter and Inter Tight, a floating pill header, pill controls, rounded panels and larger text. Primary buttons are slate in light mode and light in dark mode, green is kept for status only, and dark mode uses a charcoal background instead of pure black. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Changed:** Arithmos AI and its Guide page use the same look, in light and dark mode. ([ai.arithmos.fun](https://ai.arithmos.fun))
 - **Changed:** app.arithmos.fun is rebuilt as one page that melts from charcoal into white, with maths marks along the seam. On desktop it fits one screen: Markets and AI as large cards with current screenshots, then one row of links to the network, explorer, validators, docs, developer docs and changelog. On phones it scrolls. ([app.arithmos.fun](https://app.arithmos.fun))
