@@ -15,6 +15,8 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 ### Development
 - **Fixed:** Chain activation on Markets no longer refunds a correct payment. The vault deployment caps its max fee at what the activation payment covers, so nodes accept it without extra funds on the activator. ([markets.arithmos.fun](https://markets.arithmos.fun))
 - **Fixed:** Activating a rollup chain such as Base keeps headroom for the L1 data fee in the quote and in the vault deployment, so the deployment is not refused for funds. A refund now records the deploy numbers that caused it. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** Volume and the token count on arithmos.fun now cover every version of Markets: the explorer also lists market tokens from the retired V1 and V2 factories and fills in their older transfers, volume prices them by source token, and Tokens listed counts each token once across V1, V2 and V3. ([c410afc](https://github.com/arithmos-labs/explorer/commit/c410afc))
+- **Fixed:** A token whose DEX Screener pairs report no liquidity, such as a new Uniswap v4 pool, still gets a price when no other provider has one. ([markets.arithmos.fun](https://markets.arithmos.fun))
 
 ### UI
 - **Added:** A Telegram link ([t.me/arithmosfun](https://t.me/arithmosfun)) next to X in the footers of arithmos.fun, the docs, Terms and Privacy, and network.arithmos.fun. ([arithmos.fun](https://arithmos.fun))
