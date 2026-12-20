@@ -10,6 +10,13 @@ Entries are grouped into three areas:
 
 Entries from a public repository link to their commit. Markets and the arithmos.fun website are built in private repositories, so their entries link to the live product instead.
 
+## 2026-12-20
+
+### UI
+- **Changed:** Markets has a new look that matches arithmos.fun: a white canvas, Inter and Inter Tight, a floating pill header, pill controls, rounded panels and larger text. Primary buttons are slate in light mode and light in dark mode, green is kept for status only, and dark mode uses a charcoal background instead of pure black. ([markets.arithmos.fun](https://markets.arithmos.fun))
+- **Changed:** Arithmos AI and its Guide page use the same look, in light and dark mode. ([ai.arithmos.fun](https://ai.arithmos.fun))
+- **Changed:** app.arithmos.fun is rebuilt as one page that melts from charcoal into white, with maths marks along the seam: Markets and AI as large cards with current screenshots, then the network, explorer, validators, docs, developer docs and changelog as a list. ([app.arithmos.fun](https://app.arithmos.fun))
+
 ## 2026-12-18
 
 ### Contracts
