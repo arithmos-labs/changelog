@@ -10,6 +10,17 @@ Entries are grouped into three areas:
 
 Entries from a public repository link to their commit. Markets and the arithmos.fun website are built in private repositories, so their entries link to the live product instead.
 
+## 2026-12-22
+
+### Development
+- **Added:** [Arithmos Besu](https://github.com/arithmos-labs/besu), a fork of Hyperledger Besu 26.11.3 with post-quantum QBFT consensus. The proposer seals each block with ML-DSA-65 (NIST FIPS 204), validators add ML-DSA-65 commit seals, and every consensus message (Proposal, Prepare, Commit, Round Change) carries an ML-DSA-65 signature that is checked while it is decoded. ECDSA stays alongside. Seals are switched on per block in the genesis: `off`, `dual` (added and checked, blocks without them still accepted) and `required`. ([856d2da](https://github.com/arithmos-labs/besu/commit/856d2da), [1cd4ed8](https://github.com/arithmos-labs/besu/commit/1cd4ed8), [ae0f956](https://github.com/arithmos-labs/besu/commit/ae0f956), [7c06ccc](https://github.com/arithmos-labs/besu/commit/7c06ccc))
+- **Added:** Docker images of Arithmos Besu at `ghcr.io/arithmos-labs/besu`, built and tested on every push. ([0dbb0fb](https://github.com/arithmos-labs/besu/commit/0dbb0fb))
+- **Added:** A validator creates its ML-DSA-65 key on its own volume, and the node logs the public key for the genesis, so the private key never leaves the machine. ([a797dad](https://github.com/arithmos-labs/besu/commit/a797dad), [6f932eb](https://github.com/arithmos-labs/besu/commit/6f932eb))
+- **Added:** A throughput test for the testnet in [testnet/loadtest](https://github.com/arithmos-labs/testnet/tree/main/loadtest). It sends transfers at set rates and reads every result back from blocks on chain, reporting a sustained rate (blocks at or below the EIP-1559 gas target, so fees stay flat) and a peak rate (full blocks). ([24f151c](https://github.com/arithmos-labs/testnet/commit/24f151c), [4e6a370](https://github.com/arithmos-labs/testnet/commit/4e6a370))
+
+### Contracts
+- **Changed:** Arithmos Testnet runs Arithmos Besu, with post-quantum seals `dual` from block 296,000 and `required` from block 296,700: testnet consensus is post-quantum. From block 296,700 an empty block comes every 30 seconds; blocks with transactions still come every 2 seconds, and rewards stay per block. Same chain, same Chain ID, same genesis block hash; the testnet genesis checksum is now `584898c8abe4fd3cb26760f82024324f466d905d1510f82efd1e7a9aef199042`. Mainnet is unchanged and moves the same way next. ([24f151c](https://github.com/arithmos-labs/testnet/commit/24f151c))
+
 ## 2026-12-21
 
 ### Development
