@@ -23,6 +23,9 @@ Entries from a public repository link to their commit. Markets and the arithmos.
 - **Changed:** Arithmos Testnet has two validators again from block 296,790: `0xfc397cde…da71d` rejoined by QBFT vote after its ML-DSA-65 key was added to the genesis at block 296,786, and every block now carries post-quantum seals from both validators. Genesis checksum `72d16fff543e8f99ed6fc387e00f3e448c9d6d75d77d0255936fb3283f585d3f`. ([9d989de](https://github.com/arithmos-labs/testnet/commit/9d989de))
 - **Added:** First throughput results on Arithmos Testnet, with two validators and post-quantum seals required: 338.9 TPS sustained for 10 minutes (blocks 296,833–297,134) and 700 TPS peak for 2 minutes (blocks 297,136–297,196), with every one of the 288,000 transfers included and every block carrying both validators' ML-DSA-65 seals. ([0f52d34](https://github.com/arithmos-labs/testnet/commit/0f52d34))
 
+### UI
+- **Changed:** arithmos.fun, docs.arithmos.fun, network.arithmos.fun and validators.arithmos.fun describe post-quantum consensus as it runs now: required on testnet since block 296,700 on two validators, with the measured throughput, mainnet next, and standard EVM wallet transactions still on ECDSA. The organization profile and the arithmos-node README say the same. ([arithmos.fun](https://arithmos.fun), [929f63d](https://github.com/arithmos-labs/.github/commit/929f63d), [5aacba8](https://github.com/arithmos-labs/arithmos-node/commit/5aacba8))
+
 ## 2026-12-21
 
 ### Development
